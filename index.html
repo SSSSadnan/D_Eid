@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak - Ultimate Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Montserrat',sans-serif;
+    background:#000;
+}
+
+#overlay{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle,#1a1a2e,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    cursor:pointer;
+    transition:1s;
+}
+
+#mainWorld{
+    width:100%;
+    height:100vh;
+    opacity:0;
+    pointer-events:none;
+    transition:2s;
+}
+
+.sky{
+    position:relative;
+    height:65vh;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#1e90ff,#87cefa,#ffffff);
+}
+
+.meadow{
+    position:relative;
+    height:35vh;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#4db34d,#2d5a27);
+    border-top:5px solid #3e8e3e;
+}
+
+.cloud{
+    position:absolute;
+    font-size:60px;
+    opacity:.8;
+    animation:moveCloud linear infinite;
+}
+
+@keyframes moveCloud{
+    from{left:-150px;}
+    to{left:100%;}
+}
+
+.tree{
+    position:absolute;
+    bottom:0;
+    font-size:80px;
+}
+
+.animal{
+    position:absolute;
+    left:-120px;
+    font-size:80px;
+    cursor:pointer;
+    animation:randomWalk linear infinite;
+}
+
+@keyframes randomWalk{
+    0%{left:-120px;}
+    50%{left:105%;}
+    100%{left:-120px;}
+}
+
+#portal-moon{
+    position:absolute;
+    top:15%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    font-size:60px;
+    z-index:4000;
+    cursor:pointer;
+    transition:1.5s;
+    filter:drop-shadow(0 0 15px gold);
+}
+
+#top-guide{
+    position:fixed;
+    top:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-weight:bold;
+    z-index:4500;
+    display:none;
+    text-shadow:0 0 10px black;
+}
+
+#indicator{
+    position:absolute;
+    font-size:45px;
+    z-index:5000;
+    display:none;
+    animation:bounce .6s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-15px);}
+}
+
+#bird{
+    position:absolute;
+    font-size:50px;
+    display:none;
+    transition:2s;
+    z-index:3000;
+}
+
+#sky-wish{
+    position:absolute;
+    top:35%;
+    width:100%;
+    text-align:center;
+    opacity:0;
+    transform:translateY(-20px) scale(.5);
+    transition:1.5s;
+}
+
+#fName{
+    color:gold;
+    font-size:2.5rem;
+    letter-spacing:8px;
+    margin-top:15px;
+}
+
+#final-stage{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:7000;
+    color:white;
+    padding:20px;
+}
+
+.quote-card{
+    max-width:650px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(15px);
+    border:1px solid gold;
+    box-shadow:0 0 30px gold;
+    text-align:center;
+    transform:translateY(50px);
+    opacity:0;
+    transition:1.5s;
+}
+
+.choice-screen{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:radial-gradient(circle,#020111,#000);
+    z-index:9000;
+    color:white;
+}
+
+.choice-btn{
+    margin:12px;
+    padding:15px 30px;
+    border:none;
+    border-radius:40px;
+    font-size:1rem;
+    cursor:pointer;
+    background:rgba(255,255,255,.1);
+    color:white;
+    border:1px solid rgba(255,255,255,.3);
+    transition:.4s;
+}
+
+.choice-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px gold;
+}
+
+#star-screen,
+#firework-screen,
+#message-screen{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    z-index:10000;
+    overflow:hidden;
+}
+
+#star-screen{
+    background:linear-gradient(to bottom,#000010,#020220,#000);
+}
+
+.star{
+    position:absolute;
+    color:white;
+    animation:twinkle 1.5s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+.big-name{
+    font-size:4rem;
+    color:gold;
+    text-shadow:0 0 25px gold;
+    z-index:2;
+}
+
+.small-line{
+    margin-top:20px;
+    color:#ddd;
+    letter-spacing:2px;
+}
+
+#firework-screen{
+    background:#000;
+}
+
+.firework{
+    position:absolute;
+    font-size:35px;
+    animation:explode 1s forwards;
+}
+
+@keyframes explode{
+    0%{
+        transform:scale(0);
+        opacity:1;
+    }
+    100%{
+        transform:scale(3);
+        opacity:0;
+    }
+}
+
+#message-screen{
+    background:linear-gradient(to bottom,#050510,#000);
+}
+
+.envelope{
+    font-size:120px;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.envelope:hover{
+    transform:scale(1.1);
+}
+
+#hiddenText{
+    max-width:600px;
+    text-align:center;
+    line-height:1.8;
+    opacity:0;
+    margin-top:30px;
+    transition:1s;
+    padding:20px;
+}
+
+.back-btn{
+    margin-top:30px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:gold;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.credit{
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    color:rgba(255,255,255,.4);
+    font-size:11px;
+    z-index:20000;
+}
+
+</style>
+</head>
+<body>
+
+<div class="credit">Dev: MD Sadnan Ehosun Sabab</div>
+
+<div id="indicator">👇</div>
+<div id="top-guide">CLICK ON ANY ANIMAL 🐄🐐</div>
+
+<div id="overlay" onclick="openGift()">
+    <div id="box" style="font-size:120px;">🎁</div>
+    <h2 style="margin-top:20px;color:white;">TAP TO UNBOX</h2>
+</div>
+
+<div id="portal-moon" onclick="goToFinalStage()">🌙</div>
+
+<div id="mainWorld">
+    <div class="sky" id="sky">
+
+        <div id="bird">🕊️</div>
+
+        <div id="sky-wish">
+            <h1 style="font-family:'Dancing Script';font-size:4rem;color:white;text-shadow:0 0 20px gold;">
+                Eid Mubarak
+            </h1>
+            <h2 id="fName"></h2>
+        </div>
+    </div>
+
+    <div class="meadow" id="meadow"></div>
+</div>
+
+<div id="final-stage">
+
+    <div class="quote-card" id="qCard">
+        <h1 style="font-family:'Dancing Script';font-size:3rem;color:gold;">
+            Divine Blessings
+        </h1>
+
+<p style="margin: 20px 0; line-height: 1.6; font-size: 1.2rem;">
+                "May the magic of this Eid bring lots of happiness in your life and may you celebrate it with all your close friends & family and may it fill your heart with wonders."
+            </p>
+            <hr style="border: 0; border-top: 1px solid #555; margin-bottom: 20px;">
+            <p style="font-style: italic; color: #ddd;">Enjoy your Qurbani and stay blessed!</p>
+            
+        </p>
+
+        <button onclick="openChoices()"
+        style="margin-top:20px;padding:12px 25px;border:none;border-radius:10px;background:gold;font-weight:bold;cursor:pointer;">
+            ✨ Continue The Journey ✨
+        </button>
+    </div>
+</div>
+
+<div class="choice-screen" id="choice-screen">
+
+    <h1 style="margin-bottom:30px;font-family:'Dancing Script';font-size:4rem;color:gold;">
+        Choose Your Ending
+    </h1>
+
+    <button class="choice-btn" onclick="openStarSky()">🌌 Starry Memory Sky</button>
+
+    <button class="choice-btn" onclick="openFireworks()">🎆 Fireworks Celebration</button>
+
+    <button class="choice-btn" onclick="openMessage()">💌 Hidden Personal Message</button>
+
+</div>
+
+<div id="star-screen">
+    <div class="big-name" id="starName">Disha</div>
+
+    <div class="small-line">
+        Tonight, the sky remembers your name🥰 ✨
+    </div>
+
+    <button class="back-btn" onclick="backToChoices()">↺ Return To The Moon</button>
+</div>
+
+<div id="firework-screen" onclick="spawnFirework(event)">
+
+    <h1 style="font-size:4rem;color:gold;text-shadow:0 0 20px gold;z-index:2;">
+        EID MUBARAK 🌙
+    </h1>
+
+    <p style="margin-top:20px;z-index:2;">
+        Tap anywhere for more fireworks 🎆
+    </p>
+
+    <button class="back-btn" onclick="backToChoices();event.stopPropagation();">
+        ↺ Return To The Moon
+    </button>
+
+</div>
+
+<div id="message-screen">
+
+    <div class="envelope" onclick="openLetter()">✉️</div>
+
+    <h2 style="margin-top:20px;">A message hidden for you...</h2>
+
+    <div id="hiddenText">
+        “It's just for you,<br>
+        amar torof theke 🙃.”
+
+        <br><br>
+
+        🌙 End of Journey 🌙
+    </div>
+
+    <button class="back-btn" onclick="backToChoices()">
+        ↺ Return To The Moon
+    </button>
+
+</div>
+
+<script>
+
+const FRIEND_NAME = "Disha";
+let arrowInterval;
+
+function openGift(){
+
+    document.getElementById('box').innerText='💥';
+
+    const moon=document.getElementById('portal-moon');
+
+    setTimeout(()=>{
+
+        document.getElementById('overlay').style.opacity='0';
+
+        moon.style.transform='translate(-50%,-50%) scale(1.8)';
+
+        setTimeout(()=>{
+
+            document.getElementById('overlay').style.display='none';
+
+            document.getElementById('mainWorld').style.opacity='1';
+
+            document.getElementById('mainWorld').style.pointerEvents='auto';
+
+            document.getElementById('top-guide').style.display='block';
+
+            document.getElementById('fName').innerText=FRIEND_NAME;
+
+            initEnv();
+
+            showIndicatorOnAnimal();
+
+        },1500);
+
+    },600);
+}
+
+function initEnv(){
+
+    const sky=document.getElementById('sky');
+    const meadow=document.getElementById('meadow');
+
+    for(let i=0;i<6;i++){
+
+        let c=document.createElement('div');
+
+        c.className='cloud';
+        c.innerText='☁️';
+        c.style.top=(Math.random()*25)+'%';
+        c.style.animationDuration=(15+Math.random()*20)+'s';
+
+        sky.appendChild(c);
+    }
+
+    for(let i=0;i<10;i++){
+
+        let t=document.createElement('div');
+
+        t.className='tree';
+        t.innerText=i%2===0?'🌳':'🌴';
+        t.style.left=(i*11)+'%';
+
+        meadow.appendChild(t);
+    }
+
+    const animalTypes=['🐄','🐐','🐏','🐄','🐐'];
+
+    animalTypes.forEach((emoji)=>{
+
+        let a=document.createElement('div');
+
+        a.className='animal';
+        a.innerText=emoji;
+        a.style.bottom=(5+Math.random()*15)+'%';
+        a.style.animationDuration=(12+Math.random()*8)+'s';
+
+        a.onclick=function(){
+            startBirdMagic(this);
+        }
+
+        meadow.appendChild(a);
+    });
+}
+
+function showIndicatorOnAnimal(){
+
+    const indicator=document.getElementById('indicator');
+    const animals=document.getElementsByClassName('animal');
+
+    indicator.style.display='block';
+
+    arrowInterval=setInterval(()=>{
+
+        if(animals.length>0){
+
+            const target=animals[0].getBoundingClientRect();
+
+            indicator.style.left=(target.left+target.width/2-20)+'px';
+
+            indicator.style.top=(target.top-70)+'px';
+        }
+
+    },30);
+}
+
+function startBirdMagic(el){
+
+    clearInterval(arrowInterval);
+
+    document.getElementById('indicator').style.display='none';
+
+    const bird=document.getElementById('bird');
+    const wish=document.getElementById('sky-wish');
+
+    const rect=el.getBoundingClientRect();
+
+    bird.style.display='block';
+    bird.style.left=rect.left+'px';
+    bird.style.top=rect.top+'px';
+
+    setTimeout(()=>{
+
+        bird.style.left='50%';
+        bird.style.top='35%';
+        bird.style.transform='scale(2.5) translateX(-50%)';
+
+    },100);
+
+    setTimeout(()=>{
+
+        bird.style.opacity='0';
+
+        wish.style.opacity='1';
+        wish.style.transform='translateY(0) scale(1)';
+
+        document.getElementById('top-guide').innerText='✨ NOW CLICK ON THE MOON ABOVE ✨';
+
+        showIndicatorOnMoon();
+
+    },2200);
+}
+
+function showIndicatorOnMoon(){
+
+    const indicator=document.getElementById('indicator');
+    const moon=document.getElementById('portal-moon');
+
+    indicator.innerText='👆';
+    indicator.style.display='block';
+
+    arrowInterval=setInterval(()=>{
+
+        const moonRect=moon.getBoundingClientRect();
+
+        indicator.style.left=(moonRect.left+moonRect.width/2-20)+'px';
+
+        indicator.style.top=(moonRect.bottom+10)+'px';
+
+    },30);
+}
+
+function goToFinalStage(){
+
+    clearInterval(arrowInterval);
+
+    document.getElementById('indicator').style.display='none';
+    document.getElementById('top-guide').style.display='none';
+
+    const moon=document.getElementById('portal-moon');
+
+    moon.style.transform='translate(-50%,-50%) scale(80)';
+
+    moon.style.opacity='0';
+
+    setTimeout(()=>{
+
+        document.getElementById('final-stage').style.display='flex';
+
+        setTimeout(()=>{
+
+            document.getElementById('qCard').style.opacity='1';
+
+            document.getElementById('qCard').style.transform='translateY(0)';
+
+        },100);
+
+    },800);
+}
+
+function openChoices(){
+
+    document.getElementById('final-stage').style.display='none';
+
+    document.getElementById('choice-screen').style.display='flex';
+}
+
+function openStarSky(){
+
+    document.getElementById('choice-screen').style.display='none';
+
+    const screen=document.getElementById('star-screen');
+
+    screen.style.display='flex';
+
+    document.getElementById('starName').innerText=FRIEND_NAME;
+
+    for(let i=0;i<120;i++){
+
+        let s=document.createElement('div');
+
+        s.className='star';
+        s.innerText='✦';
+
+        s.style.left=Math.random()*100+'%';
+        s.style.top=Math.random()*100+'%';
+        s.style.fontSize=(5+Math.random()*15)+'px';
+
+        screen.appendChild(s);
+    }
+}
+
+function openFireworks(){
+
+    document.getElementById('choice-screen').style.display='none';
+
+    document.getElementById('firework-screen').style.display='flex';
+
+    autoFireworks();
+}
+
+function autoFireworks(){
+
+    setInterval(()=>{
+
+        createFirework(
+            Math.random()*window.innerWidth,
+            Math.random()*window.innerHeight
+        );
+
+    },600);
+}
+
+function spawnFirework(e){
+
+    createFirework(e.clientX,e.clientY);
+}
+
+function createFirework(x,y){
+
+    const f=document.createElement('div');
+
+    f.className='firework';
+
+    const icons=['🎆','✨','💥','🌟'];
+
+    f.innerText=icons[Math.floor(Math.random()*icons.length)];
+
+    f.style.left=x+'px';
+    f.style.top=y+'px';
+
+    document.getElementById('firework-screen').appendChild(f);
+
+    setTimeout(()=>{
+        f.remove();
+    },1000);
+}
+
+function openMessage(){
+
+    document.getElementById('choice-screen').style.display='none';
+
+    document.getElementById('message-screen').style.display='flex';
+}
+
+function openLetter(){
+
+    document.getElementById('hiddenText').style.opacity='1';
+}
+
+function backToChoices(){
+
+    document.getElementById('star-screen').style.display='none';
+
+    document.getElementById('firework-screen').style.display='none';
+
+    document.getElementById('message-screen').style.display='none';
+
+    document.getElementById('choice-screen').style.display='flex';
+}
+
+</script>
+</body>
+  </html>
